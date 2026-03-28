@@ -1,0 +1,29 @@
+source_dir: ~/Photos/Unorganized
+dest_dir: ~/Photos/Organized
+structure: "{year}/{month}/{day}/{filename}"
+
+extensions:
+  - jpg
+  - jpeg
+  - png
+  - heic
+  - heif
+  - cr2
+  - cr3
+  - nef
+  - arw
+  - dng
+  - orf
+  - rw2
+  - raw
+  - tif
+  - tiff
+  - mp4
+  - mov
+
+file_action: "copy"  # "copy" = copy to dest (originals untouched), "move" = move to dest, "both" = copy to dest then delete original after verifying
+
+no_date_folder: "_no_date"
+no_date_fallback: "mtime"  # "mtime" = use file modification time, "folder" = put in no_date_folder
+progress_file: "progress.log"
+batch_size: 500
