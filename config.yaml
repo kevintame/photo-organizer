@@ -1,5 +1,5 @@
-source_dir: ~/Photos/Unorganized
-dest_dir: ~/Photos/Organized
+source_dir: /Volumes/Photos/icloud_temp
+dest_dir: /Volumes/Photos/Photos
 structure: "{year}/{month}/{day}/{filename}"
 
 extensions:

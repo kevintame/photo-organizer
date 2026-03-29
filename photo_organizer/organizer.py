@@ -22,7 +22,7 @@ class Organizer:
     def __init__(self, config: Config):
         self.config = config
         self.processed: set[str] = self._load_progress()
-        self.stats = {"copied": 0, "skipped": 0, "errors": 0}
+        self.stats = {"copied": 0, "skipped": 0, "duplicates": 0, "errors": 0}
 
     def _load_progress(self) -> set[str]:
         if not self.config.progress_file.exists():
@@ -78,7 +78,13 @@ class Organizer:
                                 self.config.no_date_folder,
                             )
                             dest = self.config.dest_dir / rel_path
-                            dest = handle_duplicate(dest)
+                            dest = handle_duplicate(dest, file_path)
+
+                            if dest is None:
+                                newly_processed.append(str(file_path))
+                                self.stats["duplicates"] += 1
+                                pbar.update(1)
+                                continue
 
                             action = self.config.file_action
 
@@ -120,6 +126,7 @@ class Organizer:
         label = action_labels.get(self.config.file_action, "Processed")
         print(f"\n{'=' * 40}")
         print(f"  {label}: {self.stats['copied']}")
+        print(f"  Duplicates skipped: {self.stats['duplicates']}")
         print(f"  Skipped (already done): {self.stats['skipped']}")
         print(f"  Errors: {self.stats['errors']}")
         print(f"{'=' * 40}")

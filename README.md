@@ -118,7 +118,7 @@ python organize.py --verbose
 The tool is designed for large libraries that may take a long time to process:
 
 - **Progress log** — tracks every processed file in `progress.log`. If interrupted (Ctrl+C, crash, etc.), re-running picks up where it left off.
-- **Skip existing** — files already at the destination are skipped automatically.
+- **Duplicate detection** — files are compared by size and MD5 hash. If identical content already exists at the destination, the file is skipped rather than creating a `_1` copy.
 - **Batch processing** — metadata is extracted in batches of 500 files via exiftool for performance. Progress is saved after each batch.
 
 ## How it works
@@ -127,8 +127,9 @@ The tool is designed for large libraries that may take a long time to process:
 2. Filters out files already recorded in the progress log
 3. Extracts EXIF dates in batches using exiftool (DateTimeOriginal > DateTimeDigitized > CreateDate > file mtime)
 4. Copies/moves each file to the destination using the configured folder structure
-5. Handles duplicate filenames by appending `_1`, `_2`, etc.
-6. Appends processed files to the progress log after each batch
+5. Detects duplicates by comparing file size and MD5 hash — skips files that already exist with identical content
+6. For filename collisions with different content, appends `_1`, `_2`, etc.
+7. Appends processed files to the progress log after each batch
 
 ## Project structure
 
